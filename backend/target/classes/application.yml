@@ -1,0 +1,22 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb+srv://${MONGODB_USER:civicearth_admin}:${MONGODB_PASSWORD:Mongodbpassword}@civicearthcluster.m0ald18.mongodb.net/civicearth?retryWrites=true&w=majority&appName=CivicEarthCluster}
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:mxujixzv}
+  api-key: ${CLOUDINARY_API_KEY:126962682548978}
+  api-secret: ${CLOUDINARY_API_SECRET:oGbYsnrz3by7fZ0n1HVquirw6cM}
+
+civicearth:
+  jwt:
+    # A base64-encoded 256-bit key for HMAC-SHA256
+    secret: ${JWT_SECRET:c29tZS12ZXJ5LXNlY3VyZS1hbmQtbG9uZy1zZWNyZXQta2V5LXRvLWJlLXVzZWQtZm9yLWNpdmljLWVhcnRoLWp3dC10b2tlbi1nZW5lcmF0aW9uLXdpdGgtc3ByaW5nLXNlY3VyaXR5LWFuZC1qY2E=}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 Hours

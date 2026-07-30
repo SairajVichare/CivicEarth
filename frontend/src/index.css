@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-blue: #2563EB;
+  --color-brand-green: #10B981;
+  --color-brand-teal: #14B8A6;
+  --color-bg-main: var(--bg-main);
+  --color-bg-card: var(--bg-card);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border-color: var(--border-color);
+  --font-sans: 'Inter', 'Outfit', sans-serif;
+}
+
+:root {
+  --bg-main: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --border-color: #E2E8F0;
+  --glass-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.dark {
+  --bg-main: #0F172A;
+  --bg-card: #1E293B;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-color: rgba(51, 65, 85, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  @apply transition-colors duration-300 antialiased font-sans;
+}
+
+/* Premium Glassmorphism & Card Styles */
+.glass-card {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-card {
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid rgba(20, 184, 166, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.dark .glass-card:hover {
+  border-color: rgba(20, 184, 166, 0.35);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4), 0 0 20px rgba(16, 185, 129, 0.12);
+}
+
+/* Glass Navigation & Inputs */
+.glass-nav {
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.glass-input {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  transition: all 0.2s ease-in-out;
+}
+
+.glass-input:focus {
+  background: #FFFFFF;
+  border-color: #2563EB;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.2);
+}
+
+.dark .glass-input {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  color: #F8FAFC;
+}
+
+.dark .glass-input:focus {
+  background: rgba(15, 23, 42, 0.8);
+  border-color: rgba(37, 99, 235, 0.6);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.25);
+}
+
+/* Glowing Elements & Neon Effects */
+.glow-accent-blue {
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+}
+
+.glow-accent-teal {
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.4);
+}
+
+.glow-accent-green {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Status Pill Glow Utility Classes */
+.badge-pending {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #D97706;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.15);
+}
+.dark .badge-pending {
+  color: #FBBF24;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.25);
+}
+
+.badge-in-progress {
+  background-color: rgba(37, 99, 235, 0.15);
+  color: #2563EB;
+  border: 1px solid rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.15);
+}
+.dark .badge-in-progress {
+  color: #60A5FA;
+  box-shadow: 0 0 14px rgba(37, 99, 235, 0.25);
+}
+
+.badge-resolved {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.18);
+}
+.dark .badge-resolved {
+  color: #34D399;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
+}
+
+.badge-rejected {
+  background-color: rgba(244, 63, 94, 0.15);
+  color: #E11D48;
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.15);
+}
+.dark .badge-rejected {
+  color: #F87171;
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.25);
+}
